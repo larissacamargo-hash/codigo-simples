@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Produtos</title>
+</head>
+<body bgcolor="#FFB6C1">
+
+  <h1><font color="#FF69B4">Lista de Produtos</font></h1>
+
+  <table border="1" bgcolor="#FFB6C1">
+    <thead>
+      <tr bgcolor="#FF69B4">
+        <th><font color="#fff">Produto</font></th>
+        <th><font color="#fff">Valor (R$)</font></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr bgcolor="#FFB6C1">
+        <td><font color="#FF69B4">Produto 1</font></td>
+        <td><input type="number" id="produto1" value="0" oninput="calcular()"></td>
+      </tr>
+      <tr bgcolor="#FFB6C1">
+        <td><font color="#FF69B4">Produto 2</font></td>
+        <td><input type="number" id="produto2" value="0" oninput="calcular()"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br>
+
+  <p><font color="#FF69B4"><strong>Valor Total da Venda:</strong></font> R$ <font color="#FF69B4"><span id="totalVenda">0.00</span></font></p>
+  <p><font color="#FF69B4"><strong>Desconto (10%):</strong></font> R$ <font color="#FF69B4"><span id="desconto">0.00</span></font></p>
+  <p><font color="#FF69B4"><strong>Total com Desconto:</strong></font> R$ <font color="#FF69B4"><span id="totalComDesconto">0.00</span></font></p>
+
+  <br>
+
+  <label for="parcelas"><font color="#FF69B4"><strong>Número de Parcelas:</strong></font></label>
+  <input type="number" id="parcelas" value="1" min="1" oninput="calcular()">
+
+  <p><font color="#FF69B4"><strong>Valor de Cada Parcela:</strong></font> R$ <font color="#FF69B4"><span id="valorParcela">0.00</span></font></p>
+  <p><font color="#FF69B4"><strong>Total Parcelado:</strong></font> R$ <font color="#FF69B4"><span id="totalParcelado">0.00</span></font></p>
+
+  <script>
+    function calcular() {
+      var p1 = parseFloat(document.getElementById('produto1').value) || 0;
+      var p2 = parseFloat(document.getElementById('produto2').value) || 0;
+      var parcelas = parseInt(document.getElementById('parcelas').value) || 1;
+
+      var total = p1 + p2;
+      var desconto = total * 0.10;
+      var totalComDesconto = total - desconto;
+      var valorParcela = totalComDesconto / parcelas;
+
+      document.getElementById('totalVenda').textContent = total.toFixed(2);
+      document.getElementById('desconto').textContent = desconto.toFixed(2);
+      document.getElementById('totalComDesconto').textContent = totalComDesconto.toFixed(2);
+      document.getElementById('valorParcela').textContent = valorParcela.toFixed(2);
+      document.getElementById('totalParcelado').textContent = totalComDesconto.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
